@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdBlocker — Settings</title>
+  <link rel="icon" href="../icons/icon-32.png">
+  <link rel="stylesheet" href="../ui/common.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <aside class="side">
+    <div class="brand">
+      <img src="../icons/icon-128.png" alt="" width="36" height="36">
+      <div><strong>AdBlocker</strong><small id="version"></small></div>
+    </div>
+    <nav>
+      <a href="#filters" class="active">Filter lists</a>
+      <a href="#sites">Allowed sites</a>
+      <a href="#custom">My blocked elements</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="side-status" id="sideStatus">
+      <span class="dot"></span><span id="sideStatusText">Protection is on</span>
+    </div>
+  </aside>
+
+  <main>
+    <section class="welcome card" id="welcome" hidden>
+      <div class="welcome-icon">
+        <img src="../icons/icon-128.png" alt="" width="64" height="64">
+      </div>
+      <div>
+        <h2>You're protected 🎉</h2>
+        <p>AdBlocker is installed and already blocking ads, trackers, pop-ups and annoyances on every website. Pin it to your toolbar to see how many ads it blocks on each page.</p>
+        <div class="perm" id="permBox" hidden>
+          <p><strong>One more step:</strong> allow AdBlocker to run on all websites so it can hide ads on pages.</p>
+          <button class="btn primary" id="grantBtn">Allow on all websites</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="filters">
+      <header class="sec-head">
+        <h2>Filter lists</h2>
+        <p class="muted">Choose what AdBlocker blocks. Changes apply instantly.</p>
+      </header>
+      <div class="list card" id="categoryList"></div>
+      <label class="pause card">
+        <div>
+          <strong>Pause AdBlocker</strong>
+          <div class="muted">Temporarily turn off blocking on all websites.</div>
+        </div>
+        <span class="switch"><input type="checkbox" id="pauseToggle"><span></span></span>
+      </label>
+    </section>
+
+    <section id="sites">
+      <header class="sec-head">
+        <h2>Allowed sites</h2>
+        <p class="muted">Ads are not blocked on these websites (and their subdomains).</p>
+      </header>
+      <div class="card pad">
+        <form class="add-row" id="addSiteForm">
+          <input type="text" id="siteInput" placeholder="example.com" autocomplete="off" spellcheck="false">
+          <button class="btn primary" type="submit">Add site</button>
+        </form>
+        <ul class="chips" id="siteList"></ul>
+        <p class="empty muted" id="siteEmpty">No allowed sites yet.</p>
+      </div>
+    </section>
+
+    <section id="custom">
+      <header class="sec-head">
+        <h2>My blocked elements</h2>
+        <p class="muted">Elements you hid with “Block an element”. Remove one to show it again.</p>
+      </header>
+      <div class="card pad">
+        <div id="customList"></div>
+        <p class="empty muted" id="customEmpty">Nothing here yet. Open the AdBlocker popup on any website and click “Block an element”.</p>
+      </div>
+    </section>
+
+    <section id="about">
+      <header class="sec-head">
+        <h2>About</h2>
+      </header>
+      <div class="card pad about">
+        <p>AdBlocker is free and open source. It uses the community filter lists
+          <a href="https://easylist.to/" target="_blank" rel="noopener">EasyList, EasyPrivacy and Fanboy's Annoyance list</a>,
+          and never collects or sends any of your data.</p>
+        <p class="muted" id="generated"></p>
+        <div class="about-actions">
+          <a class="btn" href="https://github.com/MS-Bytes/Adblocker" target="_blank" rel="noopener">Source code on GitHub</a>
+          <button class="btn" id="resetBtn">Reset all settings</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="options.js"></script>
+</body>
+</html>

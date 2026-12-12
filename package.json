@@ -1,0 +1,20 @@
+{
+  "name": "adblocker",
+  "version": "1.0.0",
+  "description": "Free, open-source ad blocker extension for Chrome and Firefox (Manifest V3).",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "repository": "github:MS-Bytes/Adblocker",
+  "scripts": {
+    "filters": "node tools/compile-filters.mjs",
+    "filters:update": "node tools/compile-filters.mjs --download",
+    "build": "node tools/build.mjs",
+    "test": "node tests/run-tests.mjs",
+    "lint:firefox": "web-ext lint --source-dir dist/firefox"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0",
+    "web-ext": "^8.10.0"
+  }
+}

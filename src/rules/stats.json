@@ -1,0 +1,20 @@
+{
+  "generated": "2026-12-12T09:45:46.902Z",
+  "categories": {
+    "ads": {
+      "networkFilters": 57786,
+      "dnrRules": 3919,
+      "cosmetic": 30656
+    },
+    "privacy": {
+      "networkFilters": 56951,
+      "dnrRules": 9550,
+      "cosmetic": 2
+    },
+    "annoyances": {
+      "networkFilters": 4120,
+      "dnrRules": 3197,
+      "cosmetic": 64184
+    }
+  }
+}

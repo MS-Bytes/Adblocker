@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>AdBlocker</title>
+  <link rel="stylesheet" href="../ui/common.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="../icons/icon-48.png" alt="" width="26" height="26">
+      <div>
+        <strong>AdBlocker</strong>
+        <small id="version">v1.0.0</small>
+      </div>
+    </div>
+    <button class="icon-btn" id="openSettings" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="status" id="status" data-state="on">
+      <button class="power" id="powerBtn" aria-label="Turn blocking on or off for this site">
+        <span class="ring"></span>
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.2a8 8 0 1 0 11.4 0"/></svg>
+      </button>
+      <h1 id="statusTitle">Protected</h1>
+      <p id="statusText">Ads and trackers are blocked on this site.</p>
+    </section>
+
+    <section class="site card">
+      <div class="site-info">
+        <span class="favicon" id="favicon"></span>
+        <div>
+          <div class="host" id="host">—</div>
+          <div class="muted" id="siteNote">Block ads on this site</div>
+        </div>
+      </div>
+      <label class="switch" title="Block ads on this site">
+        <input type="checkbox" id="siteToggle" checked>
+        <span></span>
+      </label>
+    </section>
+
+    <section class="stats">
+      <div class="stat card">
+        <div class="num" id="blockedNum">0</div>
+        <div class="muted">Blocked on this page</div>
+      </div>
+      <div class="stat card">
+        <div class="num" id="rulesNum">0</div>
+        <div class="muted">Active filter rules</div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button class="btn" id="pickBtn">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
+        Block an element
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <label class="pause">
+      <input type="checkbox" id="pauseToggle">
+      <span>Pause AdBlocker everywhere</span>
+    </label>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
